@@ -1,16 +1,18 @@
 services:
   - type: web
     name: medicareplus
-    runtime: bun
+    runtime: docker
     plan: free
-    buildCommand: bun install --frozen-lockfile && bun run build
-    startCommand: bun run start
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /
     envVars:
       - key: NODE_ENV
         value: production
       - key: NITRO_PRESET
         value: node-server
+      - key: PORT
+        value: "10000"
       - key: SUPABASE_URL
         sync: false
       - key: SUPABASE_PUBLISHABLE_KEY
